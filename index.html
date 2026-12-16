@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>XI D Class Hub</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364d;--text:#eef4ff;--muted:#9aabc2;--accent:#68d5b5;--blue:#7da8ff;--gold:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b3450 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#6e9eff);display:grid;place-items:center;color:#102033;font-weight:900;font-size:18px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.brand h1{font-size:20px;margin:1px 0 0}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#172a40,#142033 65%,#183344);position:relative;overflow:hidden}.hero:after{content:"XI D";position:absolute;right:20px;bottom:-34px;font-size:130px;font-weight:900;color:#ffffff08;pointer-events:none}.hero h2{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:8px 0}.hero p{color:#b4c4d9;max-width:560px;margin:10px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 24px}.stat{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:3px}.stat .hint{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:var(--accent);color:#102033;border-color:var(--accent)}button:hover,.tab:hover{filter:brightness(1.12)}.content{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.sectionhead h3{margin:0;font-size:19px}.muted{color:var(--muted);font-size:13px}.searchrow{display:flex;gap:10px;margin-bottom:14px}.searchrow input{width:100%;background:#0b1524;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:12px;font:inherit;outline:none}.searchrow input:focus{border-color:var(--accent)}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.student{display:flex;align-items:center;gap:11px;background:#0e1929;border:1px solid #22334a;border-radius:13px;padding:11px 12px;min-width:0}.num{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:#1d3048;color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800}.name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.attendance{margin-left:auto;flex:0 0 auto;accent-color:var(--accent);width:17px;height:17px}.student.present{border-color:#397d70;background:#102720}.student.present .num{background:#245849;color:#b5ffe8}.empty{text-align:center;color:var(--muted);padding:28px}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--accent);color:#102033;border-color:var(--accent)}.ghost{background:transparent}.picker{text-align:center;padding:34px 12px}.pickcircle{width:76px;height:76px;border-radius:24px;background:#203a50;color:var(--accent);display:grid;place-items:center;font-size:28px;margin:0 auto 16px}.pickname{font-size:clamp(20px,4vw,28px);font-weight:850;margin:8px auto;max-width:620px}.picknumber{color:var(--muted);font-size:13px}.note{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;color:var(--muted);font-size:11px}
+.hidden{display:none!important}
+@media(max-width:650px){.wrap{padding:20px 13px 40px}.top{align-items:flex-start}.pill{font-size:10px}.hero{padding:22px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.list{grid-template-columns:1fr}.content{padding:15px}.sectionhead{align-items:flex-start;flex-direction:column}.searchrow{flex-direction:column}.hero:after{font-size:90px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">XI</div><div><div class="eyebrow">Class directory</div><h1>XI D Class Hub</h1></div></div>
+ <div class="pill">Ruang digital kelas XI D</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Welcome to our class</div>
+ <h2>Satu kelas,<br> banyak cerita.</h2>
+ <p>Tempat sederhana untuk melihat daftar siswa, melakukan presensi, dan memilih siswa secara acak. Kelola kegiatan kelas dengan lebih praktis.</p>
+</section>
+<section class="stats">
+ <div class="stat"><small>Total siswa</small><strong id="total">35</strong><div class="hint">Terdaftar di kelas XI D</div></div>
+ <div class="stat"><small>Hadir</small><strong id="present">0</strong><div class="hint">Presensi sesi ini</div></div>
+ <div class="stat"><small>Belum hadir</small><strong id="absent">35</strong><div class="hint">Belum ditandai hadir</div></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="directory">Daftar Siswa</button>
+ <button class="tab" data-tab="attendance">Presensi</button>
+ <button class="tab" data-tab="random">Acak Siswa</button>
+</nav>
+<section class="content" id="directory">
+ <div class="sectionhead"><div><h3>Daftar siswa XI D</h3><div class="muted" id="shown">35 siswa</div></div><span class="pill">Tahun ajaran 2026/2027</span></div>
+ <div class="searchrow"><input id="search" type="search" placeholder="Cari nama siswa..." aria-label="Cari nama siswa"><button class="ghost" id="clear">Reset</button></div>
+ <div class="list" id="studentList"></div>
+</section>
+<section class="content hidden" id="attendance">
+ <div class="sectionhead"><div><h3>Presensi kelas</h3><div class="muted">Centang siswa yang hadir pada sesi ini.</div></div><div class="actions"><button class="ghost" id="allPresent">Tandai semua hadir</button><button class="ghost" id="clearAttendance">Kosongkan</button></div></div>
+ <div class="list" id="attendanceList"></div>
+ <div class="note">Catatan: presensi ini hanya tersimpan sementara selama halaman dibuka. Muat ulang halaman akan mengatur ulang presensi.</div>
+</section>
+<section class="content hidden" id="random">
+ <div class="picker"><div class="pickcircle">✦</div><div class="eyebrow">Random student picker</div><h3>Siapa berikutnya?</h3><div class="muted">Tekan tombol untuk memilih satu siswa secara acak.</div><div class="pickname" id="pickName">Nama siswa akan muncul di sini</div><div class="picknumber" id="pickNumber">—</div><div style="margin-top:20px"><button class="primary" id="pickBtn">Acak Siswa</button></div></div>
+</section>
+<div class="note">XI D Class Hub • Dibuat untuk membantu kegiatan kelas. Data nama mengikuti daftar yang diberikan.</div>
+</div>
+<script>
+const students = [
+"AHMAD AL GHANIES WARDANI","AHMAD JIBRIEL AL SAR","ANANDA KIRANI ASCARYA AGUSTY","AULIA RAMADHANI","AZZAHRA EKA FITRI AULIA",
+"BENY ADY DWI NUGROHO","CAHYA PUTRI ARUM FASTAQIMA","DINDA AFRILIA PURNAMA HASYIM","DINDA LAILATUL 'ABIDAH","DISTY ANANDA WAFI AHMAD",
+"FAKHIRAH ALMIRA MAKAILAH","FAZA USWATUN KHASANAH","HASNA AISYAH WIDYADHANI","ISTIQOMAH FITROTIN AZIZAH","KHANSA NAJA AQILAH",
+"MAULIDIYAH BARROTUT TAQIYAH","MEI ABIDATUL LUTFIYAH","MOHAMMAD ROYYAN ALBANI","MOHAMMAD YUNIAN AFIF AL MUSLIMIN","NABILA BERLIANA MAHESWARI",
+"NACHA AULIA RAMADHANI","NAFIZAH ASTRI NURANDINI","NAYLA ULHAQ ALYAULAKBAR","NINO ROIHAN AL MUBAROK","NOVA DWI RAHMAWATI",
+"NUR AINI SINTA DEWI","PUTRI DWI SUKMA FIRDASARI","RAYSHA ZHAQNEYSHA ELHANIA ISMANT...","RIZKA AFWA ZAFIRA KHUMAIDI","ROBBY MARTA DWI SANTOSO",
+"SHOFIYYATUL QULUB","TAHTA NOVA SAHIDHA","VERLYTA NOVA ARIFANA","WILADATUL FITRIYAH","WIWIK NUR ALIZZAH"
+];
+const present = new Set();
+const list = document.getElementById('studentList'), att = document.getElementById('attendanceList');
+function updateStats(){document.getElementById('total').textContent=students.length;document.getElementById('present').textContent=present.size;document.getElementById('absent').textContent=students.length-present.size;}
+function makeRow(name,i,withCheck=false){const row=document.createElement('div');row.className='student'+(present.has(i)?' present':'');const n=document.createElement('div');n.className='num';n.textContent=String(i+1).padStart(2,'0');const label=document.createElement('div');label.className='name';label.textContent=name;row.append(n,label);if(withCheck){const cb=document.createElement('input');cb.type='checkbox';cb.className='attendance';cb.checked=present.has(i);cb.setAttribute('aria-label','Tandai hadir '+name);cb.addEventListener('change',()=>{cb.checked?present.add(i):present.delete(i);render();});row.append(cb);}return row;}
+function render(){const q=document.getElementById('search').value.toLowerCase().trim();list.replaceChildren();let count=0;students.forEach((s,i)=>{if(s.toLowerCase().includes(q)){list.append(makeRow(s,i));count++;}});document.getElementById('shown').textContent=count+' dari '+students.length+' siswa';att.replaceChildren();students.forEach((s,i)=>att.append(makeRow(s,i,true)));updateStats();if(!count){const e=document.createElement('div');e.className='empty';e.textContent='Nama tidak ditemukan.';list.append(e);}}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['directory','attendance','random'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('clear').addEventListener('click',()=>{document.getElementById('search').value='';render();});
+document.getElementById('allPresent').addEventListener('click',()=>{students.forEach((_,i)=>present.add(i));render();});
+document.getElementById('clearAttendance').addEventListener('click',()=>{present.clear();render();});
+document.getElementById('pickBtn').addEventListener('click',()=>{const i=Math.floor(Math.random()*students.length);document.getElementById('pickName').textContent=students[i];document.getElementById('pickNumber').textContent='Nomor urut '+(i+1)+' dari '+students.length+' siswa';});
+render();
+</script>
+</body></html>
